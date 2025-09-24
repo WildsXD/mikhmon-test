@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color" content="#121212">
+  <meta content='RingRoad' name='Author' />
+  <title>Login Hotspot</title>
+  <!-- Bootstrap Local -->
+  <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+
+  <!-- Custom Dark Style -->
+  <style>
+    body {
+      background: #121212;
+      color: #e0e0e0;
+      font-family: "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 420px;
+      width: 100%;
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+    h1.appbar-title {
+      text-align: center;
+      color: #0d6efd;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    .appbar-description {
+      display: block;
+      text-align: center;
+      font-size: 14px;
+      color: #aaa;
+      margin-bottom: 20px;
+    }
+    .nav-pills .nav-link.active {
+      background-color: #0d6efd;
+    }
+    input[type="text"], input[type="password"] {
+      background: #2c2c2c;
+      border: 1px solid #444;
+      color: #fff;
+    }
+    input[type="text"]:focus, input[type="password"]:focus {
+      background: #333;
+      border-color: #0d6efd;
+      box-shadow: none;
+    }
+    .btn {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .paket-voucher h3 {
+      text-align: center;
+      color: #ffc107;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    .stats {
+      background: #2c2c2c;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .stats strong {
+      color: #fff;
+    }
+    .beli-voucher {
+      background: #0d6efd;
+      color: white;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+      padding: 8px;
+      border-radius: 10px;
+      margin-top: 5px;
+      transition: background 0.2s ease-in-out;
+    }
+    .beli-voucher:hover {
+      background: #0b5ed7;
+    }
+    #infoError {
+      background: #dc3545;
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: none;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 10px;
+      color: #888;
+    }
+    footer a {
+      color: #0d6efd;
+      text-decoration: none;
+    }
+  </style>
+
+  <script type="text/javascript" src="js/jquery.js"></script>
+  <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 class="appbar-title">RAHMAWATI CELL</h1>
+      <span class="appbar-description">Internet Unlimited Tanpa Batas Kuota</span>
+    </header>
+
+    <ul class="nav nav-pills nav-justified mb-3">
+      <li class="nav-item">
+        <a class="nav-link active" href="#" onclick="voucher();">Voucher</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" onclick="member();">Member</a>
+      </li>
+    </ul>
+
+    <form name="login" class="login-form" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()" $(endif)>
+      <input type="hidden" name="dst" value="$(link-orig)" />
+      <input type="hidden" name="popup" value="false" />
+      <div class="mb-3">
+        <input id="username" name="username" type="text" class="form-control" autocomplete="off" required placeholder="Kode Voucher">
+      </div>
+      <div class="mb-3">
+        <input id="password" name="password" type="hidden" class="form-control" autocomplete="off" placeholder="Password">
+      </div>
+
+      $(if error)
+      <div id="infoError"></div>
+      <script type="text/javascript">
+        let error = "$(error)";
+        var error1 = "user $(username) has reached uptime limit";
+        var error2 = "user $(username) has reached traffic limit";
+        var error3 = "no valid profile found";
+        var error4 = "invalid username or password";
+        var error5 = "user &lt;$(username)&gt; not found";
+        var error6 = "simultaneous session limit reached";
+        var error7 = "no more sessions are allowed for user $(username)";
+        let errorBox = document.getElementById("infoError");
+        if (error == error1 || error == error2 || error == error3){
+          window.location.href = "expired.html";
+        } else if (error == error4){
+          window.location.href = "invalid.html";
+        } else if (error == error5){
+          errorBox.style.display = "block";
+          errorBox.innerHTML = "Member atau Voucher Tidak Ditemukan";
+        } else if (error == error6 || error == error7){
+          window.location.href = "not-allowed.html";
+        } else {
+          errorBox.style.display = "block";
+          errorBox.innerHTML = "$(error)";
+        }
+      </script>
+      $(endif)
+
+      <input type="submit" class="btn btn-primary mb-3" value="LOGIN">
+      $(if trial == 'yes')
+      <button type="button" class="btn btn-outline-info" onclick="location.href = '$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)';">Uji Coba Koneksi</button>
+      $(endif)
+    </form>
+
+    <div class="paket-voucher">
+      <h3>⚡ DAFTAR HARGA VOUCHER ⚡</h3>
+      <div class="stats">
+        <div><strong>💰 Harga</strong> 3.000</div>
+        <div><strong>⏳ Masa Aktif</strong> 6 Jam</div>
+        <a class="beli-voucher" target="_blank" href="intent://wa.me/6283819459773?text=saya%20ingin%20beli%20voucher%206%20jam#Intent;scheme=http;action=android.intent.action.VIEW;end;">📞 Beli</a>
+      </div>
+      <div class="stats">
+        <div><strong>💰 Harga</strong> 5.000</div>
+        <div><strong>⏳ Masa Aktif</strong> 1 Hari</div>
+        <a class="beli-voucher" target="_blank" href="intent://wa.me/6283819459773?text=saya%20ingin%20beli%20voucher%201%20hari#Intent;scheme=http;action=android.intent.action.VIEW;end;">📞 Beli</a>
+      </div>
+      <div class="stats">
+        <div><strong>💰 Harga</strong> 15.000</div>
+        <div><strong>⏳ Masa Aktif</strong> 1 Minggu</div>
+        <a class="beli-voucher" target="_blank" href="intent://wa.me/6283819459773?text=saya%20ingin%20beli%20voucher%201%20minggu#Intent;scheme=http;action=android.intent.action.VIEW;end;">📞 Beli</a>
+      </div>
+      <div class="stats">
+        <div><strong>💰 Harga</strong> 50.000</div>
+        <div><strong>⏳ Masa Aktif</strong> 1 Bulan</div>
+        <a class="beli-voucher" target="_blank" href="intent://wa.me/6283819459773?text=saya%20ingin%20beli%20voucher%201%20bulan#Intent;scheme=http;action=android.intent.action.VIEW;end;">📞 Beli</a>
+      </div>
+    </div>
+
+    <footer>
+      Info hubungi Whatsapp :
+      <a href="intent://wa.me/6283819459773?text=Info%20wifi%20voucher#Intent;scheme=http;action=android.intent.action.VIEW;end;">📱 083819459773</a>
+    </footer>
+  </div>
+
+  <!-- JS kodevoucher dan member -->
+  <script>
+    function kodevoucher() {
+      var e = document.getElementById("username").value;
+      document.getElementById("username").value = e;
+      document.getElementById("password").value = e;
+    }
+    function voucher() {
+      document.getElementById("username").oninput = kodevoucher;
+      document.getElementById("username").placeholder = "Kode Voucher";
+      document.getElementById("password").type = "hidden";
+    }
+    function member() {
+      document.getElementById("username").oninput = "";
+      document.getElementById("username").placeholder = "Username";
+      document.getElementById("password").type = "password";
+    }
+  </script>
+
+  $(if chap-id)
+  <form name="sendin" action="$(link-login-only)" method="post">
+    <input type="hidden" name="username" />
+    <input type="hidden" name="password" />
+    <input type="hidden" name="dst" value="$(link-orig)" />
+    <input type="hidden" name="popup" value="false" />
+  </form>
+  <script src="md5.js"></script>
+  <script>
+    function doLogin() {
+      document.sendin.username.value = document.login.username.value;
+      document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
+      document.sendin.submit();
+      return false;
+    }
+  </script>
+  $(endif)
+</body>
+</html>
